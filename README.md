@@ -6,6 +6,11 @@ A portfolio reconstruction of a workflow I used in a previous role: monitor sele
 
 The diagram shows the intended live workflow. This repository currently provides documentation and an offline preview; the live integrations are not implemented.
 
+![Colourful process overview showing collection, filtering, LLM summarization, validation, review and delivery.](assets/process-overview.svg)
+
+<details>
+<summary>Detailed decisions and exception paths</summary>
+
 ```mermaid
 flowchart TD
     A["Weekly reporting window"] --> B["Collect selected Reddit posts and comments"]
@@ -23,6 +28,8 @@ flowchart TD
     L --> M["Research pain points and opportunities"]
     B -. Collection failure .-> N["Flag failed run"]
 ```
+
+</details>
 
 The digest includes reported pain points, evidence links, uncertainty and follow up research questions. A collection failure is recorded separately from a week with no relevant feedback.
 
