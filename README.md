@@ -2,6 +2,30 @@
 
 A portfolio reconstruction of a workflow I used in a previous role: monitor selected subreddits for competitor feedback, summarize customer challenges with an LLM, and deliver weekly insights to Sales and BDR through Slack.
 
+## Process overview
+
+The diagram shows the intended live workflow. This repository currently provides documentation and an offline preview; the live integrations are not implemented.
+
+```mermaid
+flowchart TD
+    A["Weekly reporting window"] --> B["Collect selected Reddit posts and comments"]
+    B --> C["Filter product mentions and remove duplicates"]
+    C --> D{"Relevant sources available?"}
+    D -->|No| E["Record an empty result"]
+    D -->|Yes| F["LLM summarizes feedback with source IDs"]
+    F --> G{"Evidence and structure valid?"}
+    G -->|No| H["Hold for correction"]
+    G -->|Yes| I["Resolve original source links"]
+    I --> J{"Human review approved?"}
+    J -->|No| H
+    J -->|Yes| K["Send weekly Slack digest"]
+    K --> L["Sales and BDR review insights"]
+    L --> M["Research pain points and opportunities"]
+    B -. Collection failure .-> N["Flag failed run"]
+```
+
+The digest includes reported pain points, evidence links, uncertainty and follow up research questions. A collection failure is recorded separately from a week with no relevant feedback.
+
 ## Project context
 
 The original workflow ran in a sandbox until Arun validated the summaries and Slack delivery. Weekly insights included source links, customer pain points and improvement opportunities.
