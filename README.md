@@ -1,6 +1,6 @@
 # Reddit Product Feedback Intelligence
 
-A portfolio reconstruction of a workflow Arun Mohan used in a previous role: monitor selected subreddits for competitor feedback, summarize customer challenges with an LLM, and deliver weekly insights to Sales and BDR through Slack.
+A portfolio reconstruction of a workflow I used in a previous role: monitor selected subreddits for competitor feedback, summarize customer challenges with an LLM, and deliver weekly insights to Sales and BDR through Slack.
 
 ## Project context
 
