@@ -28,7 +28,7 @@ The digest includes reported pain points, evidence links, uncertainty and follow
 
 ## Project context
 
-The original workflow ran in a sandbox until Arun validated the summaries and Slack delivery. Weekly insights included source links, customer pain points and improvement opportunities.
+The original workflow ran in a sandbox until I validated the summaries and Slack delivery. Weekly insights included source links, customer pain points and improvement opportunities.
 
 This repository documents that approach using a new reference design and fictional examples. It contains no original employer code, internal data or exported automation. The original competitor list, subreddit selection, model and exact implementation are not established here.
 
