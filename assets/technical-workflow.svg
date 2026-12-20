@@ -17,5 +17,5 @@
 <text x="56" y="623">Run the workflow privately</text><text x="420" y="623">Check summaries against sources</text><text x="890" y="623">Confirm Slack delivery, then roll out</text></g>
 <g fill="none" stroke="#61aade" stroke-width="3" marker-end="url(#arrow)"><path d="M290 617H385"/><path d="M720 617H855"/></g>
 <text x="56" y="660" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#5b7066">Validation describes the testing completed before launch; it does not imply a manual approval step on every weekly run.</text>
-<text x="42" y="741" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#526b79">Architecture overview of work delivered at Kubermatic. The exact collection method and model are not specified here.</text>
+<text x="42" y="741" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#526b79">Architecture overview of work delivered. The exact collection method and model are not specified here.</text>
 <text x="42" y="773" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#526b79">Arun Mohan · Marketing Operations and Analytics · No executable code or prompts included</text></svg>
