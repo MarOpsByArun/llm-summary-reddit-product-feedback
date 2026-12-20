@@ -14,12 +14,23 @@ I built an AI workflow that collected feedback from a selected subreddit, used a
 
 The summaries gave Sales and BDR colleagues a view of the problems competitor customers described, with links back to the original posts or comments. They could read the summary first and open the discussion when they needed more context.
 
-| Stage | What happened | Business purpose |
-| --- | --- | --- |
-| Collect | Gather relevant competitor product discussions from Reddit | Surface customer concerns outside our own CRM |
-| Summarise | Use an LLM to condense the feedback into readable summaries | Make the discussions easier to review |
-| Validate | Check summaries against the source material and test Slack delivery in a sandbox | Establish confidence before sharing with the team |
-| Share | Deliver weekly summaries and original discussion links to Slack | Put customer context where Sales and BDR colleagues could access it |
+## The workflow in plain language
+
+![Six numbered steps following a curved path: find Reddit conversations, summarise with AI, retain original links, test in a sandbox, share weekly on Slack and use the insights.](assets/workflow-overview.svg)
+
+The testing stage happened before rollout to the team. The weekly workflow then delivered summaries and source links to Slack.
+
+<details>
+<summary>Read the workflow as text</summary>
+
+1. **Find the conversations.** Collect posts and comments about competitor products from a selected Reddit community.
+2. **Let AI prepare a summary.** Turn lengthy discussions into short explanations of the frustrations customers describe.
+3. **Keep the original context.** Include source links so colleagues can check the discussion behind each summary.
+4. **Test before sharing.** Check summary accuracy and Slack delivery in a sandbox before rolling out the workflow.
+5. **Share a weekly Slack update.** Deliver the summaries and original links to Sales and BDR colleagues.
+6. **Use the insights.** Give the team context for customer conversations and issues to investigate further.
+
+</details>
 
 ## My contribution
 
