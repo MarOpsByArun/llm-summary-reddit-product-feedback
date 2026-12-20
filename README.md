@@ -1,74 +1,60 @@
-# Reddit Product Feedback Intelligence
+# Turning Reddit Feedback into Weekly Sales Insights
 
-A portfolio reconstruction of a workflow I used in a previous role: monitor selected subreddits for competitor feedback, summarize customer challenges with an LLM, and deliver weekly insights to Sales and BDR through Slack.
+**An AI workflow I built at Kubermatic to make competitor customer feedback easier for Sales and BDR teams to use.**
 
-## Process overview
+## The business problem
 
-The diagram shows the intended live workflow. This repository currently provides documentation and an offline preview; the live integrations are not implemented.
+Customers were discussing competitor products on Reddit, including frustrations and unmet needs. Those conversations contained useful context for Sales, but individual posts and comments needed to be found, read and interpreted before the team could use them.
 
-![Colourful process overview showing collection, filtering, LLM summarization, validation, review and delivery.](assets/process-overview.svg)
+I wanted to bring that feedback into the team's existing workspace in a form they could review regularly, while keeping the original discussions accessible.
 
-<details>
-<summary>Detailed decisions and exception paths</summary>
+## What I built
 
-```mermaid
-flowchart TD
-    A["Weekly reporting window"] --> B["Collect selected Reddit posts and comments"]
-    B --> C["Filter product mentions and remove duplicates"]
-    C --> D{"Relevant sources available?"}
-    D -->|No| E["Record an empty result"]
-    D -->|Yes| F["LLM summarizes feedback with source IDs"]
-    F --> G{"Evidence and structure valid?"}
-    G -->|No| H["Hold for correction"]
-    G -->|Yes| I["Resolve original source links"]
-    I --> J{"Human review approved?"}
-    J -->|No| H
-    J -->|Yes| K["Send weekly Slack digest"]
-    K --> L["Sales and BDR review insights"]
-    L --> M["Research pain points and opportunities"]
-    B -. Collection failure .-> N["Flag failed run"]
-```
+I built an AI workflow that collected feedback from a selected subreddit, used an LLM to summarise the discussions, and shared a weekly update in Slack.
 
-</details>
+The summaries gave Sales and BDR colleagues a view of the problems competitor customers described, with links back to the original posts or comments. They could read the summary first and open the discussion when they needed more context.
 
-The digest includes reported pain points, evidence links, uncertainty and follow up research questions. A collection failure is recorded separately from a week with no relevant feedback.
+| Stage | What happened | Business purpose |
+| --- | --- | --- |
+| Collect | Gather relevant competitor product discussions from Reddit | Surface customer concerns outside our own CRM |
+| Summarise | Use an LLM to condense the feedback into readable summaries | Make the discussions easier to review |
+| Validate | Check summaries against the source material and test Slack delivery in a sandbox | Establish confidence before sharing with the team |
+| Share | Deliver weekly summaries and original discussion links to Slack | Put customer context where Sales and BDR colleagues could access it |
 
-## Project context
+## My contribution
 
-The original workflow ran in a sandbox until I validated the summaries and Slack delivery. Weekly insights included source links, customer pain points and improvement opportunities.
+I took the workflow from an initial idea through sandbox testing and rollout to Sales and BDR colleagues.
 
-This repository documents that approach using a new reference design and fictional examples. It contains no original employer code, internal data or exported automation. The original competitor list, subreddit selection, model and exact implementation are not established here.
+I connected the collection, LLM summarisation and Slack delivery stages. Before sharing it with the team, I ran it in a sandbox and checked whether the summaries represented the original feedback accurately and whether the information reached Slack correctly.
 
-## What is included
+Once I was satisfied with the results, I made the weekly updates available to the team. Keeping the original discussion links alongside the summaries was an important part of the design: colleagues could check the context rather than rely entirely on an AI interpretation.
 
-| File | Purpose |
-| --- | --- |
-| [Workflow guide](docs/workflow.md) | Configuration, collection, review and delivery steps |
-| [Summary prompt](prompts/summarize.md) | Evidence grounded instructions and output structure |
-| [Example input](examples/feedback.json) | Fictional feedback and a manually prepared summary |
-| [Example digest](examples/weekly-digest.md) | Illustrative Slack digest |
-| [Preview script](scripts/preview.py) | Offline rendering of the prepared example |
+## What changed for the business
 
-## Try the offline preview
+Sales and BDR teams received a recurring source of competitor customer feedback in Slack. They could review reported frustrations without reading every discussion in full, then follow the source links to investigate further.
 
-Requires Python 3.10 or later. No additional packages or credentials are required.
+The workflow gave the team additional context for customer conversations and surfaced issues worth exploring for product improvement or innovation. It turned scattered qualitative feedback into a regular input the team could use.
 
-```bash
-python3 scripts/preview.py
-```
+The demonstrated outcome was the weekly delivery of accessible, source linked insights to Sales and BDR colleagues. I did not measure a revenue uplift, conversion improvement or specific number of hours saved for this workflow.
 
-The script renders a prepared summary. It does not collect Reddit data, call an LLM or send Slack messages. Compare its output with the example digest.
+## Why AI was useful here
 
-## Intended live workflow
+The work involved reading unstructured text and condensing it into something useful for a commercial team. An LLM helped with that summarisation step, while automation connected the source material to Slack.
 
-Collect approved Reddit discussions within a defined reporting window, filter for configured product mentions, deduplicate sources, ask the LLM for a structured evidence based summary, review it and deliver a weekly Slack digest.
+The value came from making relevant feedback easier to access and review. Testing the summaries before rollout and retaining source links helped colleagues assess the information for themselves.
 
-Live integrations are described in the workflow guide and are not implemented in this initial version. Review current Reddit access requirements and the selected model provider's data terms before connecting live data.
+## How to interpret the feedback
 
-## Interpretation
+Reddit comments reflect individual experiences. They do not establish how common a problem is, prove a product defect or identify a qualified buyer.
 
-Reddit discussions are qualitative signals from a self selected audience. A complaint is a reported experience, not a verified product defect. Mentions do not establish purchase intent, market prevalence or a qualified lead. Human review is required before using a summary in sales conversations.
+The summaries provided context for further investigation. Any use in a customer conversation still required checking the original discussion.
 
-## Author
+## About this repository
 
-Arun Mohan · Marketing Operations and Analytics
+This repository is a project overview of work I delivered in a previous role. It explains the business problem, my contribution and the practical outcome.
+
+It does not contain the original automation, employer data, credentials, scripts or prompts.
+
+**Arun Mohan · Marketing Operations and Analytics**
+
+[View my other projects](https://github.com/MarOpsByArun)
