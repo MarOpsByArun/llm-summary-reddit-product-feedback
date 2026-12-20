@@ -32,6 +32,23 @@ The testing stage happened before rollout to the team. The weekly workflow then 
 
 </details>
 
+## Technical workflow
+
+![Technical workflow on a grid canvas: Reddit text is summarised by an LLM, source URLs remain attached to the output, and the combined update is delivered to Slack. A separate lane shows sandbox validation before rollout.](assets/technical-workflow.svg)
+
+This diagram shows the logical data flow of the workflow I delivered. It is an architecture overview, rather than an export of the original automation.
+
+| Component | Role in the workflow |
+| --- | --- |
+| Reddit input | Relevant posts and comments from a selected subreddit |
+| Collection | Bring discussion text and original source links into the workflow |
+| LLM processing | Condense the feedback into readable summaries |
+| Source context | Keep original discussion links available alongside the summaries |
+| Slack output | Share the summaries and links with Sales and BDR colleagues each week |
+| Sandbox validation | Check summary accuracy and delivery before rolling out to the team |
+
+The exact collection method, model, authentication setup and scheduling configuration are not specified here. The diagram does not claim a particular API, Python implementation, database or automated approval mechanism.
+
 ## My contribution
 
 I took the workflow from an initial idea through sandbox testing and rollout to Sales and BDR colleagues.
