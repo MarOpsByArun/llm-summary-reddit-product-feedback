@@ -1,6 +1,6 @@
 # Turning Reddit Feedback into Weekly Sales Insights
 
-**An AI workflow I built at Kubermatic to make competitor customer feedback easier for Sales and BDR teams to use.**
+**An AI workflow I built to make competitor customer feedback easier for Sales and BDR teams to use.**
 
 ## The business problem
 
